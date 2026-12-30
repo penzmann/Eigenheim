@@ -136,7 +136,7 @@
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(adresse).then(fertig, hand); else hand();
       };
       if (navigator.share) {
-        navigator.share({ title: document.title, text: '3-Zimmer-Wohnung in St. Valentin, provisionsfrei:', url: adresse }).catch(function (f) {
+        navigator.share({ title: document.title, text: 'Barrierefreie 3-Zimmer-Wohnung in St. Valentin, provisionsfrei:', url: adresse }).catch(function (f) {
           if (!f || f.name !== 'AbortError') kopieren();
         });
       } else kopieren();

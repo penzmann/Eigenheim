@@ -356,16 +356,16 @@
       x.fillStyle = petrol;
       x.font = '800 104px "Alegreya Sans"';
       try { x.letterSpacing = '-1.2px'; } catch (e) { /* ältere Browser */ }
-      ['3 Zimmer,', 'Südbalkon,', 'Tiefgarage'].forEach(function (t, i) { x.fillText(t, 64, 142 + i * 96.7); });
+      ['3 Zimmer,', 'Südbalkon,', 'barrierefrei'].forEach(function (t, i) { x.fillText(t, 64, 142 + i * 96.7); });
       try { x.letterSpacing = '0px'; } catch (e) { /* ältere Browser */ }
       x.font = '400 36px "Alegreya Sans"';
-      ['Eigentumswohnung in St. Valentin, 70 m²,', '3. Stock mit Lift'].forEach(function (t, i) { x.fillText(t, 64, 415 + i * 45); });
+      ['70 m² in St. Valentin, 3. Stock mit Lift,', 'absperrbarer Laubengang, Tiefgarage'].forEach(function (t, i) { x.fillText(t, 64, 415 + i * 45); });
       x.font = '700 36px "Alegreya Sans"';
       var t = 'Verkaufsstart: 1. Mai 2027';
       x.fillStyle = '#ffcb2e'; x.fillRect(64, 506, x.measureText(t).width + 40, 65);
       x.fillStyle = petrol; x.fillText(t, 84, 549);
       x.save();
-      x.translate(678 - P.x0 * k, -212 - P.y0 * k);
+      x.translate(678 - P.x0 * k, -236.4 - P.y0 * k);
       x.scale(k, k);
       x.fillStyle = '#e9c493'; x.fill(new Path2D(P.boden));
       P.zellen.forEach(function (z) {
@@ -386,7 +386,7 @@
       x.lineWidth = 4; x.stroke(new Path2D(P.gelaender));
       x.restore();
       P.zellen.forEach(function (z) {
-        var links = 678 + (z.x - P.x0) * k, unten = -212 + (z.y + z.h - P.y0) * k, zeilen = z.m2 ? [z.name, z.m2] : [z.name];
+        var links = 678 + (z.x - P.x0) * k, unten = -236.4 + (z.y + z.h - P.y0) * k, zeilen = z.m2 ? [z.name, z.m2] : [z.name];
         x.font = '700 22px "Alegreya Sans"'; var b1 = x.measureText(zeilen[0]).width;
         x.font = '500 19.4px "Alegreya Sans"'; var b2 = zeilen[1] ? x.measureText(zeilen[1]).width : 0;
         var hoch = zeilen[1] ? 56.4 : 34.8;

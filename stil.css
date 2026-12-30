@@ -75,7 +75,9 @@ main>section{scroll-margin-top:-24px}
 h1 span{display:inline-block}
 .aktion{display:grid;gap:20px}
 .termin{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
-.termin p:not(.datum){flex:1 1 11em}
+.marken{display:contents}
+.ohne-stufen{display:none}
+.termin>p{flex:1 1 11em}
 .datum{background:var(--sonne);padding:.28em .6em .36em;font-weight:700;font-size:clamp(1.35rem,1.2rem + .6vw,1.65rem);line-height:1.2;flex:none;max-width:100%}
 .plan-spalte{grid-column:1/-1;margin-top:clamp(6px,1.2vw,18px)}
 .plan-spalte figcaption{margin-top:12px;font-size:1.0625rem}
@@ -85,7 +87,7 @@ h1 span{display:inline-block}
 .kurz dd{font-weight:800;font-size:clamp(1.7rem,1.3rem + 1.5vw,2.6rem);line-height:1.1}
 
 /* Der Plan aus Fotos: am Handy hoch, sonst quer (nach links gedreht) */
-.fotoplan{position:relative;container-type:inline-size;aspect-ratio:731/1399;max-width:500px}
+.fotoplan{position:relative;container-type:inline-size;aspect-ratio:731/1437;max-width:500px}
 .fotoplan svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 svg.quer,.fotoplan svg.quer{display:none}
 .boden path,.boden use{fill:var(--holz)}
@@ -110,27 +112,58 @@ svg.quer,.fotoplan svg.quer{display:none}
 .holz .schild,.fliese .schild,.gang .schild{background:none}
 .sonnig:not(:has(img:not([hidden]))) .schild{background:none}
 .gang .schild{left:4.5%;bottom:auto;top:50%;transform:translateY(-52%)}
+/* Fahrrad, Kinderwagen und Sessel im Laubengang, von oben gezeichnet */
+.reifen{fill:var(--petrol)}
+.zeug{fill:none;stroke:var(--petrol);stroke-width:4.2;stroke-linecap:round}
+.sitz{fill:var(--holz);stroke:var(--petrol);stroke-width:2.8}
+.korb{fill:var(--tuerkis);stroke:var(--petrol);stroke-width:2.8}
+.decke{fill:var(--weiss);stroke:var(--petrol);stroke-width:2.8}
+.falte{fill:none;stroke:var(--petrol);stroke-width:2.2}
 .raum.ecke{clip-path:polygon(0 0,35.4% 0,35.4% 15.6%,100% 15.6%,100% 100%,0 100%)}
 @media screen and (min-width:761px){
   h1{font-size:min(calc(6.35vw - 2.5px),5.64rem)}
   @supports (inset:0){
-    .fotoplan{aspect-ratio:1399/731;max-width:none}
+    .fotoplan{aspect-ratio:1437/731;max-width:none}
     .fotoplan svg.hoch{display:none}
     .fotoplan svg.quer{display:block}
     .fotoplan .raum{inset:var(--q)!important;width:auto!important;height:auto!important}
     .raum img{object-position:var(--pq,var(--p))}
     .raum.ecke{clip-path:polygon(15.6% 0,100% 0,100% 100%,0 100%,0 64.6%,15.6% 64.6%)}
     .schild{font-size:clamp(12.5px,1.5cqw,19px)}
-    .gang .schild{left:50%;top:50%;padding:0;writing-mode:vertical-rl;transform:translate(-50%,-50%) rotate(180deg)}
+    .gang .schild{left:0;top:auto;bottom:0;transform:none;padding-right:0;font-size:clamp(11.2px,1.5cqw,19px)}
   }
 }
+
+/* Barrierefrei und Laubengang: zwei Schwerpunkte gleich nach dem Einstieg */
+.vorzuege{background:var(--petrol);color:var(--weiss);padding:var(--abstand) var(--rand)}
+.vorzuege-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(32px,6vw,104px)}
+.vorzug{display:flex;flex-direction:column}
+@supports (grid-template-rows:subgrid){.vorzug{display:grid;grid-row:span 3;grid-template-rows:subgrid}}
+/* „Absperrbarer Laubengang“ ist 10,45 em breit und bleibt so immer in einer Zeile */
+.vorzuege h2{font-size:clamp(1.65rem,3.95vw,3.25rem)}
+.vorzug p{margin-top:16px;font-size:clamp(1.25rem,1.12rem + .55vw,1.45rem);line-height:1.4;max-width:30em}
+.vorzug .bild{display:block;width:100%;height:auto;margin-top:clamp(26px,3vw,40px);aspect-ratio:auto;align-self:stretch;background:#1d4f5d}
+/* Mindesthöhe über den Innenabstand: Safari rechnet aspect-ratio in gestreckten Rasterzeilen anders als Chrome */
+.vorzug .bild::before{content:"";display:block;padding-top:58%}
+.vorzug .bild img{position:absolute;top:0;left:0}
+.vorzuege :focus-visible{outline-color:var(--sonne);box-shadow:none}
+/* Drei Türen im gleichen Maßstab, die gelbe Fläche ist die Durchgangsbreite */
+.tueren{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,28px);margin-top:clamp(26px,3vw,40px);align-content:center;background:var(--tuerkis);color:var(--petrol);padding:clamp(18px,2.2vw,32px)}
+.tueren div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.tueren svg{display:block;width:100%;height:auto}
+.tueren b{display:block;margin-top:14px;font-weight:800;font-size:clamp(1.7rem,1.3rem + 1.5vw,2.6rem);line-height:1.1}
+.tueren dt{font-size:1.0625rem;line-height:1.3;margin-top:.15em}
+.mauer{fill:var(--petrol)}
+.offen{fill:var(--sonne)}
+.blatt{fill:none;stroke:var(--petrol);stroke-width:2.4}
+.masslinie{fill:none;stroke:var(--petrol);stroke-width:2.4}
 
 /* Rundgang */
 .rundgang{padding:var(--abstand) var(--rand)}
 .auftakt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,104px);align-items:start;margin-bottom:clamp(44px,6vw,88px)}
 .auftakt-text p:first-child{font-size:clamp(1.3rem,1.15rem + .75vw,1.6rem);line-height:1.38}
 .auftakt-text .hinweis{margin-top:1.2em}
-.raumblock,.wohnen,.paar,.moebel{margin-top:52px;margin-top:clamp(52px,6.4vw,96px)}
+.raumblock,.wohnen,.moebel{margin-top:52px;margin-top:clamp(52px,6.4vw,96px)}
 .raumkopf{display:flex;align-items:flex-end;gap:16px;margin-bottom:14px}
 .hier{flex:none;width:46px;height:80px;overflow:visible;color:var(--petrol)}
 .hier use{fill:var(--petrol)}
@@ -138,32 +171,20 @@ svg.quer,.fotoplan svg.quer{display:none}
 .mass{margin-top:.25em;font-weight:500;font-size:1.125rem}
 .raumtext p:last-child{max-width:31em}
 .raumblock{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
-.paar{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px)}
-.halb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(18px,2vw,28px);align-items:start}
+.raumtexte{display:grid;gap:clamp(28px,3.4vw,48px);align-content:start}
 .wohnen-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(24px,4vw,64px);align-items:start;margin-top:clamp(24px,3vw,40px)}
 /* Fotos einer Reihe sind gleich hoch und fuellen die ganze Breite, auch nach einem Tausch */
 .bilder{display:flex;gap:10px}
 .bild{position:relative;flex:calc(var(--r)*100) 1 0;aspect-ratio:var(--r);background:var(--tuerkis);overflow:hidden;cursor:zoom-in}
 .bild img{width:100%;height:100%;object-fit:cover}
-.eingang .bild{aspect-ratio:.786}
 .bild:hover img{filter:brightness(1.05)}
 @media screen and (min-width:761px){
-  #zimmer .bilder,.doppelt .bilder,.wohnen-raster .bilder{aspect-ratio:1.8}
-  #zimmer .bild,.doppelt .bild,.wohnen-raster .bild{aspect-ratio:auto}
-  #zimmer .bild img,.doppelt .bild img,.wohnen-raster .bild img{position:absolute;inset:0}
-  .doppelt .halb{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch}
+  #zimmer .bilder,.wohnen-raster .bilder{aspect-ratio:1.8}
+  #zimmer .bild,.wohnen-raster .bild{aspect-ratio:auto}
+  #zimmer .bild img,.wohnen-raster .bild img{position:absolute;inset:0}
   .hier{width:42px;height:73px;margin:-15.5px 15.5px;rotate:-90deg}
   .raumblock{grid-template-columns:minmax(0,320px) minmax(0,1fr)}
   .raumkopf{align-items:center}
-}
-/* Vorraum und Laubengang: Texte links untereinander, Fotos daneben wie bei den anderen Raeumen */
-@media screen and (min-width:1081px){
-  .eingang{grid-template-columns:minmax(0,320px) clamp(24px,4vw,64px) minmax(0,1fr) 10px minmax(0,1fr);grid-template-rows:auto 1fr;gap:0}
-  .eingang .halb{display:contents}
-  .eingang .raumtext{grid-column:1}
-  .eingang .halb+.halb .raumtext{margin-top:clamp(28px,3.4vw,48px)}
-  .eingang .bilder{grid-area:1/3/3/4;align-self:start}
-  .eingang .halb+.halb .bilder{grid-area:1/5/3/6}
 }
 .moebel .raumtext{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px clamp(20px,5vw,104px);margin-bottom:26px}
 .moebel .raumkopf{margin:0}
@@ -173,8 +194,6 @@ svg.quer,.fotoplan svg.quer{display:none}
 .grundriss-raster{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:"bild kopf" "bild rest";grid-template-rows:auto 1fr;column-gap:clamp(32px,6vw,104px);align-items:start}
 @media screen and (min-width:761px){
   .grundriss-raster{grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);grid-template-areas:"kopf kopf" "bild rest";grid-template-rows:auto auto;row-gap:clamp(28px,3.4vw,48px);column-gap:clamp(28px,4.4vw,72px)}
-  .grundriss-kopf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,104px)}
-  .grundriss .grundriss-kopf p{margin-top:0}
   .zeichnung.hoch{display:none}
   svg.zeichnung.quer{display:block;max-width:none}
   .grundriss .flaechen{margin-top:0}
@@ -323,8 +342,7 @@ svg.quer,.fotoplan svg.quer{display:none}
   .flaechen .summe{grid-column:1/-1}
 }
 @media screen and (max-width:1080px){
-  .halb{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch}
-  .eingang .bild{aspect-ratio:1.25}
+  .raumtexte{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4.4vw,72px)}
   .daten-raster{grid-template-columns:repeat(2,minmax(0,1fr))}
   .verkauf{grid-column:1/-1}
   .verkauf dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,4.4vw,72px)}
@@ -333,6 +351,9 @@ svg.quer,.fotoplan svg.quer{display:none}
   .fuss-raster{grid-template-columns:1fr 1fr}
   .raumblock{grid-template-columns:minmax(0,1fr);gap:18px}
   .raumblock .raumtext p:last-child{max-width:38em}
+}
+@media screen and (max-width:1000px) and (min-width:761px){
+  .kurz{display:grid;grid-template-columns:repeat(3,auto)}
 }
 @media screen and (max-width:900px){
   .energie-raster{grid-template-columns:minmax(0,1fr)}
@@ -350,26 +371,32 @@ svg.quer,.fotoplan svg.quer{display:none}
   .kopf nav{flex:0 0 calc(100% + 12px);flex-wrap:wrap;margin-inline:-6px;gap:0 6px;gap:0 clamp(0px,4.3vw - 12px,18px)}
   .kopf nav a{padding:11px 6px 12px;font-size:clamp(.92rem,4.5vw,1.2rem)}
   .einstieg{padding-top:12px}
-  .einstieg-raster,.auftakt,.paar,.raumblock,.wohnen-raster,.moebel .raumtext,.grundriss-raster,.daten-raster,.energie-raster,.lage-raster,.antworten,.kontakt-raster,.fuss-raster{grid-template-columns:minmax(0,1fr)}
+  .einstieg-raster,.auftakt,.vorzuege-raster,.raumtexte,.raumblock,.wohnen-raster,.moebel .raumtext,.grundriss-raster,.daten-raster,.energie-raster,.lage-raster,.antworten,.kontakt-raster,.fuss-raster{grid-template-columns:minmax(0,1fr)}
   /* Am Handy kommen die Fotos gleich nach der Ueberschrift, Text und Knoepfe danach */
   .einstieg-raster{gap:16px}
   .aktion,.termin{display:contents}
   .einstieg h1{order:1}
-  .datum{order:2;justify-self:start}
+  .marken{order:2;display:flex;flex-wrap:wrap;gap:8px}
+  .datum,.ohne-stufen{font-size:clamp(.95rem,4.75vw,1.35rem)}
+  .ohne-stufen{display:block;background:var(--weiss);padding:.28em .6em .36em;font-weight:700;line-height:1.2}
   .plan-spalte{order:3;margin-top:2px}
   .einstieg .vorspann{order:4;margin-top:10px}
-  .termin p:not(.datum){order:5}
+  .termin>p{order:5}
   .aktion .knoepfe{order:6}
   .kurz{order:7}
   h1{font-size:clamp(2rem,10.9vw,5rem)}
   .kurz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px;margin-top:14px}
   .kurz dd{font-size:clamp(1.6rem,8.4vw,2.3rem)}
   .kurz>:nth-child(3){display:none}
+  .kurz>:nth-child(4){grid-column:1/-1;order:-1}
   .aktion .knoepfe{gap:10px}
   .aktion .knopf{flex:1 1 auto;text-align:center;padding-inline:.4em}
   .karte{position:static}
-  .raumblock,.halb{gap:18px}
-  .paar{gap:52px}
+  .raumblock{gap:18px}
+  .raumtexte{gap:30px}
+  .vorzuege h2{font-size:clamp(1.65rem,min(calc((100vw - 40px)/10.55),8.4vw),3.25rem)}
+  .vorzug+.vorzug{margin-top:60px}
+  .vorzug .bild::before{padding-top:80%}
   .wohnen-raster{gap:26px;margin-top:22px}
   .hier{width:40px;height:70px}
   .moebel .raumtext{gap:14px;margin-bottom:18px}
@@ -377,7 +404,6 @@ svg.quer,.fotoplan svg.quer{display:none}
   .bilder{margin-inline:calc(-1*var(--rand));padding-inline:var(--rand);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--rand);scrollbar-width:none;gap:8px}
   .bilder::-webkit-scrollbar{display:none}
   .bild{flex:none;height:min(76vw,340px);width:auto;scroll-snap-align:start}
-  .eingang .bild{width:100%;height:auto;aspect-ratio:1.18;object-position:50% 40%}
   .grundriss-raster{grid-template-areas:"kopf" "bild" "rest";grid-template-rows:none;row-gap:20px}
   .grundriss-bild{margin-inline:-6px}
   .verkauf{margin-inline:calc(-1*var(--rand));padding:30px var(--rand) 34px}
@@ -412,7 +438,7 @@ svg.quer,.fotoplan svg.quer{display:none}
 
 /* Browser ohne aspect-ratio (iPhone bis iOS 14): Hoehe ueber den Innenabstand */
 @supports not (aspect-ratio:1){
-  .fotoplan{height:0;padding-bottom:191.4%}
+  .fotoplan{height:0;padding-bottom:196.6%}
   .kartenbild{height:0;padding-bottom:132.5%}
   .bild{height:320px}
 }
@@ -440,21 +466,18 @@ svg.quer,.fotoplan svg.quer{display:none}
   .plan-spalte{grid-column:2;grid-row:2/span 3;margin:0}
   .kurz{display:grid;grid-template-columns:1fr;gap:16px;margin-top:20px}
   .auftakt{gap:24px;margin-bottom:6mm}
-  .raumblock,.wohnen,.paar,.moebel{margin-top:6mm;break-inside:avoid}
+  .raumblock,.wohnen,.moebel{margin-top:6mm;break-inside:avoid}
   .raumblock{grid-template-columns:185px minmax(0,1fr);gap:22px}
   .bild{--h:185px;max-width:calc(var(--r)*var(--h))}
-  .eingang .bild{max-width:calc(.786*var(--h))}
   .wohnen>.bilder .bild{--h:230px}
-  .doppelt .halb{display:block}
-  .doppelt .bilder{margin-top:10px}
+  .raumtexte{gap:14px}
   .moebel .raumtext{gap:4px 30px;margin-bottom:12px}
   .wohnen-raster{grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr);gap:22px;margin-top:14px}
-  .halb{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
   .grundriss-raster{grid-template-columns:258px minmax(0,1fr);column-gap:38px}
   .grundriss p{margin-top:8px}
   .flaechen{margin-top:12px}
   .flaechen div{padding:.26em 0}
-  .grundriss,.energie,.daten-raster>div,.antworten>div,.kartenbild,.kontakt{break-inside:avoid}
+  .grundriss,.energie,.daten-raster>div,.antworten>div,.kartenbild,.fragen,.kontakt{break-inside:avoid}
   .daten-raster{gap:22px;margin-top:14px}
   .daten dl div{font-size:1.09rem;gap:10px}
   .daten dt{flex-basis:36%}
@@ -462,7 +485,13 @@ svg.quer,.fotoplan svg.quer{display:none}
   .energie-raster{gap:30px}
   .lage-raster{grid-template-columns:minmax(0,1fr) 300px;gap:30px}
   .karte{position:static}
-  .rundgang,.fragen{break-before:page}
+  .vorzuege{break-before:page}
+  .vorzuege{color:var(--petrol);break-inside:avoid}
+  .vorzuege h2{font-size:27px}
+  .vorzug .bild{max-width:none;margin-top:14px}
+  .vorzug .bild::before{padding-top:66%}
+  .tueren{margin-top:14px}
+  .tueren b{font-size:25px;margin-top:8px}
   .antworten{gap:16px 34px;margin-top:14px}
   .nur-schirm{display:none}
   .nur-druck{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--petrol);padding:10px 0 12px}
