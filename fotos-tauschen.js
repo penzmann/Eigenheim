@@ -356,10 +356,10 @@
       x.fillStyle = petrol;
       x.font = '800 104px "Alegreya Sans"';
       try { x.letterSpacing = '-1.2px'; } catch (e) { /* ältere Browser */ }
-      ['Drei Zimmer', 'im dritten', 'Stock'].forEach(function (t, i) { x.fillText(t, 64, 142 + i * 96.7); });
+      ['3 Zimmer,', 'Südbalkon,', 'Tiefgarage'].forEach(function (t, i) { x.fillText(t, 64, 142 + i * 96.7); });
       try { x.letterSpacing = '0px'; } catch (e) { /* ältere Browser */ }
       x.font = '400 36px "Alegreya Sans"';
-      ['Wohnung in St. Valentin, 70 m² mit', 'Balkon, Lift und Tiefgarage'].forEach(function (t, i) { x.fillText(t, 64, 415 + i * 45); });
+      ['Eigentumswohnung in St. Valentin, 70 m²,', '3. Stock mit Lift'].forEach(function (t, i) { x.fillText(t, 64, 415 + i * 45); });
       x.font = '700 36px "Alegreya Sans"';
       var t = 'Verkaufsstart: 1. Mai 2027';
       x.fillStyle = '#ffcb2e'; x.fillRect(64, 506, x.measureText(t).width + 40, 65);

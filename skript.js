@@ -57,10 +57,9 @@
     var liste = Object.keys(daten).sort();
     if (!ziel || !liste.length) return;
     if (liste.length === 1) {
-      var jetzt = new Date(), alter = jetzt.getFullYear() * 12 + jetzt.getMonth() - (liste[0].slice(0, 4) * 12 + (liste[0].slice(5, 7) - 1));
-      ziel.textContent = 'Die Fotos sind vom ' + monat(liste[0]) + '.' + (alter > 6 ? ' Möbel und Zustand siehst du so, wie sie damals waren.' : '');
+      ziel.textContent = 'Fotos: ' + monat(liste[0]) + '.';
     } else {
-      ziel.textContent = 'Die Fotos stammen aus der Zeit von ' + monat(liste[0]) + ' bis ' + monat(liste[liste.length - 1]) + '. Wann ein Bild gemacht wurde, steht dabei, wenn du es groß anschaust.';
+      ziel.textContent = 'Fotos: ' + monat(liste[0]) + ' bis ' + monat(liste[liste.length - 1]) + '. Aufnahmedatum in der Großansicht.';
     }
   })();
 
@@ -132,12 +131,12 @@
     knopf.addEventListener('click', function () {
       var adresse = location.href.split('#')[0];
       var kopieren = function () {
-        var fertig = function () { meldung.textContent = 'Der Link ist kopiert. Du kannst ihn jetzt einfügen.'; };
-        var hand = function () { meldung.textContent = 'Hier ist der Link: ' + adresse; };
+        var fertig = function () { meldung.textContent = 'Link kopiert.'; };
+        var hand = function () { meldung.textContent = 'Link: ' + adresse; };
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(adresse).then(fertig, hand); else hand();
       };
       if (navigator.share) {
-        navigator.share({ title: document.title, text: 'Schau dir diese Wohnung in St. Valentin an:', url: adresse }).catch(function (f) {
+        navigator.share({ title: document.title, text: '3-Zimmer-Wohnung in St. Valentin, provisionsfrei:', url: adresse }).catch(function (f) {
           if (!f || f.name !== 'AbortError') kopieren();
         });
       } else kopieren();
