@@ -145,6 +145,7 @@ svg.quer,.fotoplan svg.quer{display:none}
 .bilder{display:flex;gap:10px}
 .bild{position:relative;flex:calc(var(--r)*100) 1 0;aspect-ratio:var(--r);background:var(--tuerkis);overflow:hidden;cursor:zoom-in}
 .bild img{width:100%;height:100%;object-fit:cover}
+.paar:not(.doppelt) .bild{aspect-ratio:.786}
 .bild:hover img{filter:brightness(1.05)}
 @media screen and (min-width:761px){
   #zimmer .bilder,.doppelt .bilder,.wohnen-raster .bilder{aspect-ratio:1.8}
@@ -434,6 +435,7 @@ svg.quer,.fotoplan svg.quer{display:none}
   .raumblock,.wohnen,.paar,.moebel{margin-top:6mm;break-inside:avoid}
   .raumblock{grid-template-columns:185px minmax(0,1fr);gap:22px}
   .bild{--h:185px;max-width:calc(var(--r)*var(--h))}
+  .paar:not(.doppelt) .bild{max-width:calc(.786*var(--h))}
   .wohnen>.bilder .bild{--h:230px}
   .doppelt .halb{display:block}
   .doppelt .bilder{margin-top:10px}
