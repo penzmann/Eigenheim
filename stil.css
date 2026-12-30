@@ -1,0 +1,458 @@
+/* Wohnung in St. Valentin
+   Farben kommen aus der Wohnung: Couch, Tisch, Parkett, Sonne am Balkon. */
+@font-face{font-family:"Alegreya Sans";src:url("schriften/alegreya-sans-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url("schriften/alegreya-sans-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url("schriften/alegreya-sans-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url("schriften/alegreya-sans-latin-800-normal.woff2") format("woff2");font-weight:800;font-display:swap}
+/* Ersatz mit gleicher Laufweite (Arial, am Android Roboto), bis die Schrift da ist: So springt beim Laden nichts. */
+@font-face{font-family:"Ersatz";src:local("Arial"),local("ArialMT"),local("Liberation Sans");font-weight:400;size-adjust:86.23%;ascent-override:92.78%;descent-override:23.19%;line-gap-override:0%}
+@font-face{font-family:"Ersatz";src:local("Arial"),local("ArialMT"),local("Liberation Sans");font-weight:500;size-adjust:86.2%;ascent-override:92.81%;descent-override:23.20%;line-gap-override:0%}
+@font-face{font-family:"Ersatz";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");font-weight:700;size-adjust:83.1%;ascent-override:96.27%;descent-override:24.07%;line-gap-override:0%}
+@font-face{font-family:"Ersatz";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");font-weight:800;size-adjust:84.15%;ascent-override:95.07%;descent-override:23.77%;line-gap-override:0%}
+@font-face{font-family:"Ersatz R";src:local("Roboto"),local("Roboto Regular"),local("Roboto-Regular");font-weight:400;size-adjust:87.01%;ascent-override:91.94%;descent-override:22.99%;line-gap-override:0%}
+@font-face{font-family:"Ersatz R";src:local("Roboto"),local("Roboto Regular"),local("Roboto-Regular");font-weight:500;size-adjust:87%;ascent-override:91.95%;descent-override:22.99%;line-gap-override:0%}
+@font-face{font-family:"Ersatz R";src:local("Roboto Bold"),local("Roboto-Bold");font-weight:700;size-adjust:87.62%;ascent-override:91.30%;descent-override:22.83%;line-gap-override:0%}
+@font-face{font-family:"Ersatz R";src:local("Roboto Bold"),local("Roboto-Bold");font-weight:800;size-adjust:88.9%;ascent-override:89.99%;descent-override:22.50%;line-gap-override:0%}
+
+:root{
+  color-scheme:only light;
+  --petrol:#0b3a47;
+  --tuerkis:#bfe7ea;
+  --sonne:#ffcb2e;
+  --holz:#e9c493;
+  --fliese:#a9cbc4;
+  --wiese:#d5ebc0;
+  --land:#e2f1d6;
+  --weiss:#fff;
+  --rand:20px;
+  --abstand:72px;
+}
+@supports (padding:clamp(1px,2vw,3px)){:root{--rand:clamp(18px,5vw,72px);--abstand:clamp(64px,8vw,116px)}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--weiss);color:var(--petrol);font:400 1.25rem/1.45 "Alegreya Sans","Ersatz","Ersatz R","Gill Sans","Trebuchet MS",sans-serif;font-variant-numeric:lining-nums proportional-nums;overflow-x:clip}
+h1,h2,h3,p,dl,dd,figure{margin:0}
+h1,h2,h3{font-weight:800;text-wrap:balance}
+h1{font-size:clamp(3.2rem,6.9vw,6.4rem);line-height:.94;letter-spacing:-.012em}
+h2{font-size:clamp(2.25rem,1.3rem + 3.7vw,4rem);font-size:min(clamp(2.25rem,1.3rem + 3.7vw,4rem),13.6vw);line-height:1;letter-spacing:-.008em}
+h3{font-size:clamp(1.6rem,1.35rem + .9vw,2.1rem);line-height:1.05}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.16em;text-decoration-thickness:.07em}
+a:hover{text-decoration-thickness:.14em}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--petrol);outline-offset:3px;box-shadow:0 0 0 3px var(--weiss)}
+[hidden]{display:none!important}
+.weg{position:absolute}
+/* Abschnitte beginnen beim Springen genau unter der Kopfzeile, ohne Streifen vom vorigen */
+main>section{scroll-margin-top:-24px}
+.breit{max-width:1280px;margin-inline:auto}
+.vorspann{font-size:clamp(1.3rem,1.15rem + .75vw,1.6rem);line-height:1.38;max-width:32em}
+.hinweis{font-size:1.0625rem;line-height:1.42}
+.sprung{position:absolute;left:-999em;top:0;background:var(--petrol);color:var(--weiss);padding:12px 18px;z-index:20}
+.sprung:focus{left:0}
+
+/* Kopf */
+.kopf{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:60px;padding:0 max(var(--rand),calc((100% - 1280px)/2));background:var(--tuerkis)}
+.marke{font-weight:800;text-decoration:none;padding:12px 0}
+.kopf nav{display:flex;gap:clamp(16px,2.4vw,34px)}
+.kopf nav a{text-decoration:none;font-weight:500;padding:16px 0}
+.kopf nav a:hover{text-decoration:underline}
+
+/* Knoepfe */
+.knoepfe{display:flex;flex-wrap:wrap;gap:12px}
+.knopf{display:inline-block;border:2px solid var(--petrol);background:var(--petrol);color:var(--weiss);font:700 1.2rem/1.2 "Alegreya Sans","Ersatz","Ersatz R","Gill Sans",sans-serif;padding:.72em 1.15em .78em;text-decoration:none;cursor:pointer;font-variant-numeric:lining-nums}
+.knopf:hover{background:#125667;border-color:#125667}
+.knopf.hell{background:transparent;color:var(--petrol);border-color:var(--petrol)}
+.knopf.hell:hover{background:var(--petrol);color:var(--weiss)}
+.knopf.gelb{background:var(--sonne);border-color:var(--sonne);color:var(--petrol)}
+.knopf.gelb:hover{background:var(--weiss);border-color:var(--weiss)}
+
+/* Einstieg: Die Ueberschrift ist genau so breit wie der Plan darunter */
+.einstieg{background:var(--tuerkis);padding:14px var(--rand) var(--abstand);padding:clamp(14px,2.4vw,34px) var(--rand) var(--abstand)}
+.einstieg-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,2vw,28px) clamp(32px,6vw,104px);align-items:start}
+.einstieg h1{grid-column:1/-1}
+h1 span{display:inline-block}
+.aktion{display:grid;gap:20px}
+.termin{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.termin p:not(.datum){flex:1 1 11em}
+.datum{background:var(--sonne);padding:.28em .6em .36em;font-weight:700;font-size:clamp(1.35rem,1.2rem + .6vw,1.65rem);line-height:1.2;flex:none;max-width:100%}
+.plan-spalte{grid-column:1/-1;margin-top:clamp(6px,1.2vw,18px)}
+.plan-spalte figcaption{margin-top:12px;font-size:1.0625rem}
+.kurz{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px 32px;margin-top:clamp(6px,1.4vw,20px)}
+.kurz div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.kurz dt{font-size:1.0625rem;overflow-wrap:break-word}
+.kurz dd{font-weight:800;font-size:clamp(1.7rem,1.3rem + 1.5vw,2.6rem);line-height:1.1}
+
+/* Der Plan aus Fotos: am Handy hoch, sonst quer (nach links gedreht) */
+.fotoplan{position:relative;container-type:inline-size;aspect-ratio:731/1399;max-width:500px}
+.fotoplan svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+svg.quer,.fotoplan svg.quer{display:none}
+.boden path,.boden use{fill:var(--holz)}
+.waende{pointer-events:none;z-index:2}
+.wand{fill:var(--petrol)}
+.glas{fill:var(--weiss)}
+.linie,.gelaender{fill:none;stroke:var(--petrol);stroke-width:2.6}
+.gelaender{stroke-width:4}
+.raum{position:absolute;overflow:hidden;text-decoration:none;color:var(--petrol)}
+.raum img{width:100%;height:100%;object-fit:cover;object-position:var(--p);transition:scale .35s ease-out}
+.raum:hover img{scale:1.06}
+.schild{position:absolute;left:0;bottom:0;background:var(--weiss);padding:.2em .5em .26em .45em;font-weight:700;font-size:13px;font-size:clamp(12.5px,3.45cqw,17px);line-height:1.12;transition:background-color .15s}
+.schild small{display:block;font-weight:500;font-size:.88em}
+.raum:hover .schild,.raum:focus-visible .schild{background:var(--sonne)}
+.raum:focus-visible{outline:none;box-shadow:none}
+.raum:focus-visible::after{content:"";position:absolute;inset:0;border:5px solid var(--sonne)}
+@container (max-width:262px){.schild{padding-inline:.25em}.schild small{display:none}}
+.gang{background:var(--weiss)}
+.holz{background:var(--holz)}
+.fliese{background:var(--fliese)}
+.sonnig{background:var(--sonne)}
+.holz .schild,.fliese .schild,.gang .schild{background:none}
+.sonnig:not(:has(img:not([hidden]))) .schild{background:none}
+.gang .schild{left:4.5%;bottom:auto;top:50%;transform:translateY(-52%)}
+.raum.ecke{clip-path:polygon(0 0,35.4% 0,35.4% 15.6%,100% 15.6%,100% 100%,0 100%)}
+@media screen and (min-width:761px){
+  h1{font-size:min(calc(7.72vw - 3px),6.86rem)}
+  @supports (inset:0){
+    .fotoplan{aspect-ratio:1399/731;max-width:none}
+    .fotoplan svg.hoch{display:none}
+    .fotoplan svg.quer{display:block}
+    .fotoplan .raum{inset:var(--q)!important;width:auto!important;height:auto!important}
+    .raum img{object-position:var(--pq,var(--p))}
+    .raum.ecke{clip-path:polygon(15.6% 0,100% 0,100% 100%,0 100%,0 64.6%,15.6% 64.6%)}
+    .schild{font-size:clamp(12.5px,1.5cqw,19px)}
+    .gang .schild{left:50%;top:50%;padding:0;writing-mode:vertical-rl;transform:translate(-50%,-50%) rotate(180deg)}
+  }
+}
+
+/* Rundgang */
+.rundgang{padding:var(--abstand) var(--rand)}
+.auftakt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,104px);align-items:start;margin-bottom:clamp(44px,6vw,88px)}
+.auftakt-text p:first-child{font-size:clamp(1.3rem,1.15rem + .75vw,1.6rem);line-height:1.38}
+.auftakt-text .hinweis{margin-top:1.2em}
+.raumblock,.wohnen,.paar,.moebel{margin-top:52px;margin-top:clamp(52px,6.4vw,96px)}
+.raumkopf{display:flex;align-items:flex-end;gap:16px;margin-bottom:14px}
+.hier{flex:none;width:46px;height:80px;overflow:visible;color:var(--petrol)}
+.hier use{fill:var(--petrol)}
+.hier .an{fill:var(--sonne)}
+.mass{margin-top:.25em;font-weight:500;font-size:1.125rem}
+.raumtext p:last-child{max-width:31em}
+.raumblock{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.paar{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px)}
+.halb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(18px,2vw,28px);align-items:start}
+.wohnen-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(24px,4vw,64px);align-items:start;margin-top:clamp(24px,3vw,40px)}
+/* Fotos einer Reihe sind gleich hoch und fuellen die ganze Breite, auch nach einem Tausch */
+.bilder{display:flex;gap:10px}
+.bild{position:relative;flex:calc(var(--r)*100) 1 0;aspect-ratio:var(--r);background:var(--tuerkis);overflow:hidden;cursor:zoom-in}
+.bild img{width:100%;height:100%;object-fit:cover}
+.bild:hover img{filter:brightness(1.05)}
+@media screen and (min-width:761px){
+  #zimmer .bilder,.doppelt .bilder,.wohnen-raster .bilder{aspect-ratio:1.8}
+  #zimmer .bild,.doppelt .bild,.wohnen-raster .bild{aspect-ratio:auto}
+  #zimmer .bild img,.doppelt .bild img,.wohnen-raster .bild img{position:absolute;inset:0}
+  .doppelt .halb{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch}
+  .hier{width:42px;height:73px;margin:-15.5px 15.5px;rotate:-90deg}
+  .raumblock{grid-template-columns:minmax(0,320px) minmax(0,1fr)}
+  .raumkopf{align-items:center}
+}
+.moebel .raumtext{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px clamp(20px,5vw,104px);margin-bottom:26px}
+.moebel .raumkopf{margin:0}
+
+/* Grundriss */
+.grundriss{background:var(--wiese);padding:var(--abstand) var(--rand)}
+.grundriss-raster{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:"bild kopf" "bild rest";grid-template-rows:auto 1fr;column-gap:clamp(32px,6vw,104px);align-items:start}
+@media screen and (min-width:761px){
+  .grundriss-raster{grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);grid-template-areas:"kopf kopf" "bild rest";grid-template-rows:auto auto;row-gap:clamp(28px,3.4vw,48px);column-gap:clamp(28px,4.4vw,72px)}
+  .grundriss-kopf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,104px)}
+  .grundriss .grundriss-kopf p{margin-top:0}
+  .zeichnung.hoch{display:none}
+  svg.zeichnung.quer{display:block;max-width:none}
+  .grundriss .flaechen{margin-top:0}
+}
+.grundriss-kopf{grid-area:kopf}
+.grundriss-bild{grid-area:bild}
+.grundriss-rest{grid-area:rest}
+.zeichnung{display:block;width:100%;max-width:560px;height:auto;margin-inline:auto}
+.flaeche{fill:var(--weiss)}
+.balkonfeld{fill:var(--sonne)}
+.einbau{fill:none;stroke:#8bb3ba;stroke-width:2.2}
+.tuer{fill:none;stroke:var(--petrol);stroke-width:2.2}
+.zeichnung text{paint-order:stroke;stroke:var(--weiss);stroke-width:8px;stroke-linejoin:round;fill:var(--petrol);font-family:"Alegreya Sans","Ersatz","Ersatz R","Gill Sans",sans-serif;font-variant-numeric:lining-nums}
+.zeichnung .n{font-size:29px;font-weight:800}
+.zeichnung .m{font-size:26px;font-weight:500}
+.zeichnung .k{font-size:24px;font-weight:400}
+.zeichnung .frei{stroke:none}
+.quer .n{font-size:32px}
+.quer .m{font-size:28px}
+.quer .k{font-size:25px}
+.pfeil,.massstab{fill:none;stroke:var(--petrol);stroke-width:3.4}
+.grundriss p{margin-top:18px;max-width:32em}
+.flaechen{margin-top:24px;max-width:26em}
+.flaechen div,.daten dl div,.kennwerte div{display:flex;justify-content:space-between;gap:20px;padding:.42em 0;border-top:1px solid #a9babf;border-top:1px solid color-mix(in srgb,var(--petrol) 28%,transparent)}
+.flaechen div{flex-wrap:wrap}
+.flaechen dd{font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.flaechen .summe{border-top:3px solid var(--petrol);font-weight:800}
+
+/* Daten */
+.daten{padding:var(--abstand) var(--rand) 40px;padding:var(--abstand) var(--rand) clamp(40px,5vw,72px)}
+.daten-raster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;gap:clamp(28px,4.4vw,72px);margin-top:28px;margin-top:clamp(28px,4vw,56px)}
+.daten h3{margin-bottom:.45em}
+.daten dl+h3{margin-top:1.5em}
+.daten dl div{font-size:1.125rem;line-height:1.32}
+.daten dt{flex:0 0 42%}
+.daten dd{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}
+.verkauf{display:flex;flex-direction:column;background:var(--petrol);color:var(--weiss);padding:clamp(20px,2.2vw,32px)}
+.verkauf dl div{border-top-color:#5c7d86}
+.verkauf p{margin-top:auto;padding-top:26px}
+.verkauf :focus-visible{outline-color:var(--sonne);box-shadow:none}
+
+/* Energie */
+.energie{padding:40px var(--rand) var(--abstand);padding:clamp(40px,5vw,72px) var(--rand) var(--abstand)}
+.energie-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(32px,6vw,104px);align-items:center}
+.energie p{margin-top:16px}
+.skala{position:relative;padding-top:74px}
+.klassen{display:flex;height:76px}
+.klassen span{display:grid;place-items:center;font-weight:800;font-size:1.35rem}
+.klassen .hierklasse{font-size:2.2rem}
+.zeiger{position:absolute;top:0;height:158px;border-left:4px solid var(--petrol);z-index:1}
+.zeiger b{position:absolute;left:-4px;top:0;background:var(--petrol);color:var(--weiss);font-weight:800;font-size:1.5rem;line-height:1;padding:.32em .5em .4em}
+.grenzen{position:relative;height:1.7em;font-size:1rem}
+.grenzen span{position:absolute;top:.35em;transform:translateX(-50%)}
+.achse{margin-top:0!important}
+.kennwerte{margin-top:18px}
+.kennwerte dt{overflow-wrap:break-word}
+.kennwerte dd{font-weight:700;text-align:right}
+
+/* Lage */
+.lage{background:var(--tuerkis);padding:var(--abstand) var(--rand)}
+.lage-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,104px);align-items:start}
+.lage-text>p{margin-top:18px;max-width:32em}
+.lage h3{margin-top:1.35em}
+.wege{margin-top:.6em;max-width:34em}
+.wege div{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:12px;padding:.36em 0}
+.wege dd{overflow-wrap:break-word}
+.wege dt{font-weight:800;white-space:nowrap}
+.karte{position:sticky;top:84px}
+.karte figcaption{margin-top:12px;font-size:1.0625rem;line-height:1.42}
+.kartenbild{container-type:inline-size;position:relative;aspect-ratio:1140/1510;background:var(--land);overflow:hidden}
+.kartenbild svg{position:absolute;inset:0;width:100%;height:100%}
+.kartenbild path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.kartenbild .gruen{fill:#b7dc97}
+.kartenbild .wasser{fill:#4fb6d6}
+.neben{stroke:var(--weiss);stroke-width:12}
+.haupt{stroke:var(--weiss);stroke-width:23}
+.bahn{stroke:var(--petrol);stroke-width:5}
+.schwellen{stroke:var(--petrol);stroke-width:14;stroke-dasharray:2.5 15;stroke-linecap:butt!important}
+.umgebung{fill:var(--sonne);fill-opacity:.72}
+.ort{position:absolute;font-weight:800;font-size:13px;font-size:clamp(12.5px,3.65cqw,17.6px);line-height:1.08;white-space:nowrap}
+.ort::before{content:"";position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--petrol)}
+.ort>span{position:absolute;padding:0 4px;--l:var(--land);text-shadow:0 0 3px var(--l),0 0 3px var(--l),2px 0 0 var(--l),-2px 0 0 var(--l),0 2px 0 var(--l),0 -2px 0 var(--l),1.5px 1.5px 0 var(--l),-1.5px 1.5px 0 var(--l),1.5px -1.5px 0 var(--l),-1.5px -1.5px 0 var(--l)}
+.ort.r>span{left:9px;transform:translateY(-50%)}
+.ort.l>span{right:9px;transform:translateY(-50%);text-align:right}
+.ort.o>span{bottom:9px;transform:translateX(-50%);text-align:center}
+.ort.ol>span{bottom:10px;right:-12px;text-align:right}
+.ort.u>span{top:9px;transform:translateX(-50%);text-align:center}
+.hierher::before{content:none}
+.hierher>span{transform:translate(-50%,-50%);text-shadow:none}
+
+/* Fragen */
+.fragen{padding:var(--abstand) var(--rand)}
+.antworten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px;gap:clamp(28px,3.6vw,48px) clamp(32px,6vw,104px);margin-top:28px;margin-top:clamp(28px,4vw,56px)}
+.antworten>div{border-top:1px solid #a9babf;border-top:1px solid color-mix(in srgb,var(--petrol) 28%,transparent);padding-top:18px}
+.antworten dt{font-weight:800;font-size:1.45rem;line-height:1.15;margin-bottom:.35em}
+.antworten dd{max-width:34em}
+
+/* Kontakt */
+.kontakt{background:var(--sonne);padding:var(--abstand) var(--rand)}
+.kontakt-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"kopf kanaele" "weiter weiter";gap:clamp(40px,5vw,76px) clamp(32px,6vw,104px)}
+.kontakt-kopf{grid-area:kopf}
+.kontakt h2{font-size:clamp(2.7rem,1.2rem + 5vw,5.4rem);font-size:min(clamp(2.7rem,1.2rem + 5vw,5.4rem),15vw);line-height:.96}
+.kontakt .vorspann{margin-top:20px;max-width:26em}
+.kontakt .hinweis{margin-top:14px}
+.kanaele{grid-area:kanaele;align-self:start;list-style:none;margin:0;padding:0;border-bottom:2px solid var(--petrol)}
+.kanaele a{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 24px;border-top:2px solid var(--petrol);padding:clamp(16px,2vw,28px) 0 clamp(18px,2.2vw,31px);text-decoration:none;transition:background-color .15s,color .15s,padding .2s ease-out}
+.kanaele a:hover,.kanaele a:focus-visible{background:var(--petrol);color:var(--weiss);padding-inline:18px}
+.kanaele b{font-weight:800;font-size:clamp(1.7rem,1.3rem + 1.5vw,2.6rem);line-height:1.05}
+.kanaele span{font-weight:500;overflow-wrap:anywhere}
+.nur-druck{display:none}
+.weiter{grid-area:weiter;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(32px,6vw,104px);align-items:center}
+.weiter p{margin-top:.35em}
+.weiter .hinweis:empty{display:none}
+
+/* Fuss */
+.fuss{background:var(--petrol);color:var(--weiss);padding:40px var(--rand) 48px;font-size:1.0625rem}
+.fuss-raster{display:grid;grid-template-columns:1fr 1.6fr auto;gap:16px clamp(32px,5vw,80px);align-items:start}
+.fuss-raster>p{padding:9px 0}
+.fuss a{overflow-wrap:anywhere}
+.fuss summary{font-weight:700;cursor:pointer;padding:9px 0}
+.fuss details p{margin-top:.8em;line-height:1.45}
+.fuss :focus-visible{outline-color:var(--sonne);box-shadow:none}
+
+/* Leiste am Handy */
+.leiste{display:none}
+
+/* Seite 404.html */
+.leer{background:var(--tuerkis)}
+.leer .vorspann{margin-top:20px}
+.leer .knoepfe{margin-top:28px}
+
+/* Foto gross */
+.gross{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--petrol);color:var(--weiss)}
+.gross[open]{display:grid;grid-template-rows:minmax(0,1fr) auto auto}
+.gross img{width:100%;height:100%;object-fit:contain;min-height:0}
+.gross p{text-align:center;padding:10px 16px 0}
+.gross-knoepfe{display:flex;justify-content:center;gap:10px;padding:12px 12px max(14px,env(safe-area-inset-bottom))}
+.gross button{background:transparent;color:inherit;border:2px solid currentColor;font:700 1.1rem/1 "Alegreya Sans","Ersatz","Ersatz R",sans-serif;padding:.7em 1.1em .78em;cursor:pointer}
+.gross button:hover{background:var(--weiss);color:var(--petrol)}
+.gross :focus-visible{outline-color:var(--sonne);box-shadow:none}
+
+/* ---------- Tablet ---------- */
+@media screen and (max-width:1180px) and (min-width:761px){
+  .grundriss-raster{grid-template-columns:minmax(0,1fr);grid-template-areas:"kopf" "bild" "rest"}
+  .grundriss .flaechen{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(28px,4.4vw,72px);max-width:none}
+  .flaechen .summe{grid-column:1/-1}
+}
+@media screen and (max-width:1280px){
+  .halb{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch}
+  .paar:not(.doppelt) .bild{aspect-ratio:1.25}
+}
+@media screen and (max-width:1080px){
+  .daten-raster{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .verkauf{grid-column:1/-1}
+  .verkauf dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,4.4vw,72px)}
+  .wohnen-raster{grid-template-columns:1fr 1fr}
+  .wohnen-raster .bilder{grid-column:1/-1}
+  .fuss-raster{grid-template-columns:1fr 1fr}
+  .raumblock{grid-template-columns:minmax(0,1fr);gap:18px}
+  .raumblock .raumtext p:last-child{max-width:38em}
+}
+@media screen and (max-width:900px){
+  .energie-raster{grid-template-columns:minmax(0,1fr)}
+  .aktion .knoepfe{gap:8px}
+  .aktion .knopf{padding-inline:.72em}
+}
+
+/* ---------- Handy ---------- */
+@media screen and (max-width:760px){
+  :root{--abstand:72px}
+  html{scroll-padding-top:20px}
+  main>section{scroll-margin-top:-20px}
+  .kopf{position:static;flex-wrap:wrap;min-height:0;gap:0;padding-top:4px}
+  .marke{padding:10px 0 2px}
+  .kopf nav{flex:0 0 calc(100% + 12px);flex-wrap:wrap;margin-inline:-6px;gap:0 6px;gap:0 clamp(0px,4.3vw - 12px,18px)}
+  .kopf nav a{padding:11px 6px 12px;font-size:clamp(.92rem,4.5vw,1.2rem)}
+  .einstieg{padding-top:12px}
+  .einstieg-raster,.auftakt,.paar,.raumblock,.wohnen-raster,.moebel .raumtext,.grundriss-raster,.daten-raster,.energie-raster,.lage-raster,.antworten,.kontakt-raster,.fuss-raster{grid-template-columns:minmax(0,1fr)}
+  /* Am Handy kommen die Fotos gleich nach der Ueberschrift, Text und Knoepfe danach */
+  .einstieg-raster{gap:16px}
+  .aktion,.termin{display:contents}
+  .einstieg h1{order:1}
+  .datum{order:2;justify-self:start}
+  .plan-spalte{order:3;margin-top:2px}
+  .einstieg .vorspann{order:4;margin-top:10px}
+  .termin p:not(.datum){order:5}
+  .aktion .knoepfe{order:6}
+  .kurz{order:7}
+  h1{font-size:clamp(2.4rem,12.2vw,5rem)}
+  .kurz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px;margin-top:14px}
+  .kurz dd{font-size:clamp(1.6rem,8.4vw,2.3rem)}
+  .kurz>:nth-child(3){display:none}
+  .aktion .knoepfe{gap:10px}
+  .aktion .knopf{flex:1 1 auto;text-align:center;padding-inline:.4em}
+  .karte{position:static}
+  .raumblock,.halb{gap:18px}
+  .paar{gap:52px}
+  .wohnen-raster{gap:26px;margin-top:22px}
+  .hier{width:40px;height:70px}
+  .moebel .raumtext{gap:14px;margin-bottom:18px}
+  /* Fotos zum Wischen, das naechste schaut immer schon herein */
+  .bilder{margin-inline:calc(-1*var(--rand));padding-inline:var(--rand);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--rand);scrollbar-width:none;gap:8px}
+  .bilder::-webkit-scrollbar{display:none}
+  .bild{flex:none;height:min(76vw,340px);width:auto;scroll-snap-align:start}
+  .paar:not(.doppelt) .bild{width:100%;height:auto;aspect-ratio:1.18;object-position:50% 40%}
+  .grundriss-raster{grid-template-areas:"kopf" "bild" "rest";grid-template-rows:none;row-gap:20px}
+  .grundriss-bild{margin-inline:-6px}
+  .verkauf{margin-inline:calc(-1*var(--rand));padding:30px var(--rand) 34px}
+  .verkauf dl{display:block}
+  .daten dt{flex-basis:44%}
+  .flaechen div,.daten dl div{flex-wrap:wrap}
+  .klassen{height:62px}.zeiger{height:144px}
+  .klassen span{font-size:1.2rem}.klassen .hierklasse{font-size:1.7rem}
+  .kennwerte div{display:block}.kennwerte dd{text-align:left}
+  .karte{margin-inline:calc(-1*var(--rand))}
+  .karte figcaption{padding-inline:var(--rand)}
+  .kontakt-raster{grid-template-areas:"kopf" "kanaele" "weiter"}
+  .weiter{grid-template-columns:minmax(0,1fr)}
+  .kanaele a{display:block}
+  .kanaele b{display:block}
+  .leiste{position:fixed;inset:auto 0 0;z-index:9;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--petrol);translate:0 110%;transition:translate .25s ease-out;visibility:hidden}
+  .leiste.da{translate:0 0;visibility:visible}
+  .leiste a{color:var(--weiss);font-weight:700;font-size:1.2rem;font-size:min(1.2rem,5vw);text-align:center;text-decoration:none;padding:15px 4px max(16px,env(safe-area-inset-bottom))}
+  .leiste a+a{border-left:1px solid #6d8991;border-left:1px solid color-mix(in srgb,var(--weiss) 40%,transparent)}
+  .leiste a:focus-visible{outline-color:var(--sonne);outline-offset:-5px;box-shadow:none}
+  .fuss{padding-bottom:96px}
+}
+
+@media screen and (max-width:389px){
+  .aktion .knoepfe{gap:7px}
+  .aktion .knopf{font-size:1.12rem;padding-inline:.25em}
+}
+@media screen and (max-width:359px){
+  .daten dl div{gap:10px}
+  .daten dt{flex-basis:40%}
+}
+
+/* Browser ohne aspect-ratio (iPhone bis iOS 14): Hoehe ueber den Innenabstand */
+@supports not (aspect-ratio:1){
+  .fotoplan{height:0;padding-bottom:191.4%}
+  .kartenbild{height:0;padding-bottom:132.5%}
+  .bild{height:320px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important}
+}
+
+/* ---------- Druck ---------- */
+@media print{
+  @page{size:A4;margin:12mm 13mm}
+  :root{--abstand:0px;--rand:0px}
+  html{font-size:10.6px;scroll-behavior:auto}
+  body{overflow:visible}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .kopf,.leiste,.knoepfe,.weiter,.plan-spalte figcaption,.sprung,.fuss,.grundriss .knopf,.verkauf .knopf,[data-energie="mit"]{display:none!important}
+  section{padding:0!important;margin-bottom:9mm;background:none!important}
+  h1{font-size:44px}
+  h2{font-size:27px;break-after:avoid}
+  h3,.raumkopf{break-after:avoid}
+  .einstieg-raster{grid-template-columns:minmax(0,1fr) 265px;grid-template-rows:auto auto auto 1fr;gap:18px 32px}
+  .einstieg h1,.kurz{grid-column:1}
+  .plan-spalte{grid-column:2;grid-row:1/span 4;margin:0}
+  .kurz{display:grid;grid-template-columns:1fr 1fr}
+  .auftakt{gap:24px;margin-bottom:6mm}
+  .raumblock,.wohnen,.paar,.moebel{margin-top:6mm;break-inside:avoid}
+  .raumblock{grid-template-columns:185px minmax(0,1fr);gap:22px}
+  .bild{--h:185px;max-width:calc(var(--r)*var(--h))}
+  .wohnen>.bilder .bild{--h:230px}
+  .doppelt .halb{display:block}
+  .doppelt .bilder{margin-top:10px}
+  .moebel .raumtext{gap:4px 30px;margin-bottom:12px}
+  .wohnen-raster{grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1fr);gap:22px;margin-top:14px}
+  .halb{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+  .grundriss-raster{grid-template-columns:258px minmax(0,1fr);column-gap:38px}
+  .grundriss p{margin-top:8px}
+  .flaechen{margin-top:12px}
+  .flaechen div{padding:.26em 0}
+  .grundriss,.energie,.daten-raster>div,.antworten>div,.kartenbild,.kontakt{break-inside:avoid}
+  .daten-raster{gap:24px;margin-top:14px}
+  .energie-raster{gap:30px}
+  .lage-raster{grid-template-columns:minmax(0,1fr) 300px;gap:30px}
+  .karte{position:static}
+  .antworten{gap:16px 34px;margin-top:14px}
+  .nur-schirm{display:none}
+  .nur-druck{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--petrol);padding:10px 0 12px}
+  .kontakt h2{font-size:34px}
+  .kanaele a{padding:10px 0 12px}
+  .kanaele b{font-size:22px}
+}
