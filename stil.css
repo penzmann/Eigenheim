@@ -74,6 +74,8 @@ main>section{scroll-margin-top:-24px}
 .einstieg-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,2vw,28px) clamp(32px,6vw,104px);align-items:start}
 .einstieg h1{grid-column:1/-1}
 h1 span{display:inline-block}
+/* Schriftgrößen in cqi richten sich nach dem Inhalt, nicht nach dem Fenster: So stimmen die Zeilen auch neben einer Bildlaufleiste */
+.einstieg-raster,.vorzuege-raster{container-type:inline-size}
 .aktion{display:grid;gap:20px}
 .termin{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
 .marken{display:contents}
@@ -141,7 +143,7 @@ svg.quer,.fotoplan svg.quer{display:none}
 .vorzug{display:flex;flex-direction:column}
 @supports (grid-template-rows:subgrid){.vorzug{display:grid;grid-row:span 3;grid-template-rows:subgrid}}
 /* „Absperrbarer Laubengang“ ist 10,45 em breit und bleibt so immer in einer Zeile */
-.vorzuege h2{font-size:clamp(1.65rem,3.95vw,3.25rem)}
+.vorzuege h2{font-size:clamp(1.65rem,3.95vw,3.25rem);font-size:clamp(1.55rem,calc((100cqi - clamp(32px,6vw,104px))/21.2),3.25rem)}
 .vorzug p{margin-top:16px;font-size:clamp(1.25rem,1.12rem + .55vw,1.45rem);line-height:1.4;max-width:30em}
 .vorzug .bild{display:block;width:100%;height:auto;margin-top:clamp(26px,3vw,40px);aspect-ratio:auto;align-self:stretch;background:#1d4f5d}
 /* Mindesthöhe über den Innenabstand: Safari rechnet aspect-ratio in gestreckten Rasterzeilen anders als Chrome */
@@ -376,7 +378,7 @@ svg.quer,.fotoplan svg.quer{display:none}
   /* Am Handy kommen die Fotos gleich nach der Ueberschrift, Text und Knoepfe danach */
   .einstieg-raster{gap:16px}
   .aktion,.termin{display:contents}
-  .einstieg h1{order:1}
+  .einstieg h1{order:1;font-size:clamp(2rem,10.9vw,5rem);font-size:clamp(2rem,12.1cqi,5rem)}
   .marken{order:2;display:flex;flex-wrap:wrap;gap:8px}
   .datum,.ohne-stufen{font-size:clamp(.95rem,4.75vw,1.35rem)}
   .ohne-stufen{display:block;background:var(--weiss);padding:.28em .6em .36em;font-weight:700;line-height:1.2}
@@ -386,14 +388,15 @@ svg.quer,.fotoplan svg.quer{display:none}
   .aktion .knoepfe{order:6}
   .kurz{order:7}
   h1{font-size:clamp(2rem,10.9vw,5rem)}
-  .kurz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px;margin-top:14px}
-  .kurz dd{font-size:clamp(1.6rem,8.4vw,2.3rem)}
+  .kurz{display:grid;grid-template-columns:repeat(2,auto);justify-content:normal;gap:20px 18px;margin-top:14px}
+  .kurz dt,.kurz dd{overflow-wrap:anywhere}
+  .kurz dd{font-size:clamp(1.6rem,8.4vw,2.3rem);font-size:clamp(1.5rem,9.33cqi,2.3rem)}
   .aktion .knoepfe{gap:10px}
   .aktion .knopf{flex:1 1 auto;text-align:center;padding-inline:.4em}
   .karte{position:static}
   .raumblock{gap:18px}
   .raumtexte{gap:30px}
-  .vorzuege h2{font-size:clamp(1.65rem,min(calc((100vw - 40px)/10.55),8.4vw),3.25rem)}
+  .vorzuege h2{font-size:clamp(1.65rem,min(calc((100vw - 40px)/10.55),8.4vw),3.25rem);font-size:clamp(1.55rem,9.3cqi,3.25rem)}
   .vorzug+.vorzug{margin-top:60px}
   .vorzug .bild::before{padding-top:80%}
   .wohnen-raster{gap:26px;margin-top:22px}
