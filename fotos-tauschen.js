@@ -90,7 +90,7 @@
       h('p', { className: 'wann', textContent: vorhanden ? wann + (da ? '' : ', ausgeblendet') : 'wird erst gezeigt, wenn es da ist' }),
       h('div', { className: 'reihe' }, [
         h('label', { className: 'knopf hell klein' }, [n ? 'Anderes Foto' : 'Neues Foto', eingabe]),
-        n ? h('button', { type: 'button', className: 'schlicht', textContent: 'Doch nicht', klick: function () { URL.revokeObjectURL(n.url); delete neu[p.name]; zeigen(p.name); } }) : null,
+        n ? h('button', { type: 'button', className: 'schlicht', textContent: 'Verwerfen', klick: function () { URL.revokeObjectURL(n.url); delete neu[p.name]; zeigen(p.name); } }) : null,
         !n && vorhanden ? h('button', { type: 'button', className: 'schlicht', textContent: da ? 'Ausblenden' : 'Wieder zeigen', klick: function () {
           var ziel = !da;
           if (ziel === (f.zeigen !== false)) delete sicht[p.name]; else sicht[p.name] = ziel;
